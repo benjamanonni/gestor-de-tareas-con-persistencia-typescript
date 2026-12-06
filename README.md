@@ -1,6 +1,6 @@
 # Gestor de tareas con persistencia en TypeScript
 
-> **English overview:** A TypeScript command-line task manager with JSON persistence. The project explores domain modeling with interfaces and prototypes, immutable-style updates, modular design and asynchronous file I/O. Developed as a learning project; automated tests and reproducible compilation are still pending.
+> **English overview:** A TypeScript command-line task manager with JSON persistence. The project explores domain modeling with interfaces and prototypes, immutable-style updates, modular design and asynchronous file I/O. Developed as a learning project; includes initial automated tests and a pinned compiler; clean-environment execution remains to be verified.
 
 Aplicación de consola desarrollada en TypeScript para gestionar tareas con almacenamiento persistente en archivo JSON.
 
@@ -84,7 +84,7 @@ Estas decisiones permitieron construir una aplicación de consola con una lógic
 
 ## Instalación y ejecución
 
-Requisitos: Node.js y npm, además de un compilador TypeScript compatible. Se recomienda una versión LTS de Node.js compatible con las dependencias.
+Requisitos: Node.js 24 LTS recomendado y npm. TypeScript 5.9.3 está fijado en las dependencias de desarrollo y el lockfile.
 
 Desde la raíz del repositorio:
 
@@ -94,7 +94,7 @@ npm run build
 npm start
 ```
 
-El script `build` ejecuta `tsc`; actualmente TypeScript no está declarado en `devDependencies`. Si no está disponible localmente, es necesario instalarlo como dependencia de desarrollo antes de compilar (`npm install --save-dev typescript`). La versión exacta del compilador queda pendiente de validación y fijación.
+El script `build` ejecuta el compilador local. `npm test` compila y ejecuta las pruebas con el runner integrado de Node.js.
 
 La aplicación utiliza `src/archivo.json` como almacenamiento relativo al directorio de trabajo. Ejecutar desde la raíz y usar datos de prueba; respaldar los datos antes de probar modificaciones.
 
@@ -115,14 +115,14 @@ flowchart LR
 
 - El proyecto utiliza persistencia local, no una base de datos ni una API.
 - `Object.freeze` protege superficialmente los objetos; no garantiza inmutabilidad profunda.
-- La lectura del archivo devuelve una lista vacía ante cualquier error. Conviene distinguir un archivo inexistente de datos corruptos para evitar perder información.
-- La reconstrucción desde JSON valida título y descripción; queda pendiente validar los demás campos.
-- El script `npm test` es un marcador provisional que devuelve error. No se afirma que existan pruebas automatizadas aprobadas.
+- La lectura devuelve una lista vacía solo si el archivo no existe; los errores de lectura y JSON inválido detienen el inicio para evitar sobrescribir datos.
+- La reconstrucción desde JSON comprueba tipos, estados, dificultad, fechas y estructura. La validación calendárica completa del vencimiento queda pendiente.
+- Se agregaron pruebas del modelo, persistencia y rechazo de datos corruptos; todavía no se ha verificado su ejecución en CI.
 - Las instrucciones de ejecución se basan en los scripts y archivos del repositorio; la ejecución en un entorno limpio queda pendiente.
 
 ## Próximos pasos
 
-1. Declarar y fijar TypeScript y comprobar la instalación desde cero.
-2. Agregar pruebas unitarias para el modelo y las validaciones.
-3. Mejorar el manejo de errores de persistencia y validar todos los campos.
+1. Comprobar la instalación y la ejecución de las pruebas desde cero.
+2. Ampliar la cobertura de las operaciones y validaciones.
+3. Evaluar escritura atómica y validación calendárica.
 4. Revisar la atribución de contribuciones del proyecto antes de presentarlo como evidencia individual.

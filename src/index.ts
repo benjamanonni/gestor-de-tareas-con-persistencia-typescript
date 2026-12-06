@@ -17,6 +17,7 @@ import { leerTareasDesdeArchivo } from "./archivo.js";
     // 2. Iniciamos el menú con las tareas cargadas
     await menuPrincipal(listaTareas);
 
-})();
-
-
+})().catch((error: unknown) => {
+    console.error("No se pudo iniciar o guardar las tareas:", error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+});
