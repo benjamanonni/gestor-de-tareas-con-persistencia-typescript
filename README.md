@@ -1,5 +1,7 @@
 # Gestor de tareas con persistencia en TypeScript
 
+> **English overview:** A TypeScript command-line task manager with JSON persistence. The project explores domain modeling with interfaces and prototypes, immutable-style updates, modular design and asynchronous file I/O. Developed as a learning project; automated tests and reproducible compilation are still pending.
+
 Aplicación de consola desarrollada en TypeScript para gestionar tareas con almacenamiento persistente en archivo JSON.
 
 ## Descripción
@@ -82,14 +84,45 @@ Estas decisiones permitieron construir una aplicación de consola con una lógic
 
 ## Instalación y ejecución
 
-1. Instalar dependencias:
+Requisitos: Node.js y npm, además de un compilador TypeScript compatible. Se recomienda una versión LTS de Node.js compatible con las dependencias.
+
+Desde la raíz del repositorio:
 
 ```bash
-npm install
+npm ci
+npm run build
+npm start
+```
 
-2. Compilar proyecto:
-npx tsc
+El script `build` ejecuta `tsc`; actualmente TypeScript no está declarado en `devDependencies`. Si no está disponible localmente, es necesario instalarlo como dependencia de desarrollo antes de compilar (`npm install --save-dev typescript`). La versión exacta del compilador queda pendiente de validación y fijación.
 
-3.Ejecutar la aplicación:
+La aplicación utiliza `src/archivo.json` como almacenamiento relativo al directorio de trabajo. Ejecutar desde la raíz y usar datos de prueba; respaldar los datos antes de probar modificaciones.
 
-node dist/index.js
+## Flujo de ejecución
+
+```mermaid
+flowchart LR
+    A["index.ts"] --> B["leerTareasDesdeArchivo"]
+    B --> C["archivo.json"]
+    B --> D["Reconstrucción del modelo"]
+    A --> E["menuPrincipal"]
+    E --> F["Operaciones de tareas"]
+    F --> G["guardarTareasEnArchivo"]
+    G --> C
+```
+
+## Estado y limitaciones conocidas
+
+- El proyecto utiliza persistencia local, no una base de datos ni una API.
+- `Object.freeze` protege superficialmente los objetos; no garantiza inmutabilidad profunda.
+- La lectura del archivo devuelve una lista vacía ante cualquier error. Conviene distinguir un archivo inexistente de datos corruptos para evitar perder información.
+- La reconstrucción desde JSON valida título y descripción; queda pendiente validar los demás campos.
+- El script `npm test` es un marcador provisional que devuelve error. No se afirma que existan pruebas automatizadas aprobadas.
+- Las instrucciones de ejecución se basan en los scripts y archivos del repositorio; la ejecución en un entorno limpio queda pendiente.
+
+## Próximos pasos
+
+1. Declarar y fijar TypeScript y comprobar la instalación desde cero.
+2. Agregar pruebas unitarias para el modelo y las validaciones.
+3. Mejorar el manejo de errores de persistencia y validar todos los campos.
+4. Revisar la atribución de contribuciones del proyecto antes de presentarlo como evidencia individual.
