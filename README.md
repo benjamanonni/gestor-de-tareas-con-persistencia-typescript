@@ -1,6 +1,6 @@
 # Gestor de tareas con persistencia en TypeScript
 
-> **English overview:** A TypeScript command-line task manager with JSON persistence. The project explores domain modeling with interfaces and prototypes, immutable-style updates, modular design and asynchronous file I/O. Developed as a learning project; includes initial automated tests and a pinned compiler; clean-environment execution remains to be verified.
+> **English overview:** A TypeScript command-line task manager with JSON persistence. The project explores domain modeling with interfaces and prototypes, immutable-style updates, modular design and asynchronous file I/O. Developed as a learning project; includes a pinned compiler and three regression tests verified in GitHub Actions.
 
 Aplicación de consola desarrollada en TypeScript para gestionar tareas con almacenamiento persistente en archivo JSON.
 
@@ -117,12 +117,16 @@ flowchart LR
 - `Object.freeze` protege superficialmente los objetos; no garantiza inmutabilidad profunda.
 - La lectura devuelve una lista vacía solo si el archivo no existe; los errores de lectura y JSON inválido detienen el inicio para evitar sobrescribir datos.
 - La reconstrucción desde JSON comprueba tipos, estados, dificultad, fechas y estructura. La validación calendárica completa del vencimiento queda pendiente.
-- Se agregaron pruebas del modelo, persistencia y rechazo de datos corruptos; todavía no se ha verificado su ejecución en CI.
-- Las instrucciones de ejecución se basan en los scripts y archivos del repositorio; la ejecución en un entorno limpio queda pendiente.
+- Se agregaron pruebas del modelo, persistencia y rechazo de datos corruptos; las tres aprobaron en CI.
+- Las instrucciones de ejecución se basan en los scripts y archivos del repositorio; la instalación limpia y las pruebas se verificaron en CI; queda pendiente probar el menú completo.
 
 ## Próximos pasos
 
-1. Comprobar la instalación y la ejecución de las pruebas desde cero.
+1. Probar el flujo interactivo completo desde la consola.
 2. Ampliar la cobertura de las operaciones y validaciones.
 3. Evaluar escritura atómica y validación calendárica.
 4. Revisar la atribución de contribuciones del proyecto antes de presentarlo como evidencia individual.
+
+## Verificación automatizada
+
+[GitHub Actions — ejecución exitosa](https://github.com/benjamanonni/gestor-de-tareas-con-persistencia-typescript/actions/runs/47595334675): Node.js 24, `npm ci`, compilación TypeScript y 3 pruebas aprobadas, 0 fallos. No constituye una prueba completa del menú interactivo.
